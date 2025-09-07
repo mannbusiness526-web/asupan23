@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Full Video Redirect</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <video id="player" controls playsinline>
+    <source src="https://files.catbox.moe/rb5z3a.mp4" type="video/mp4">
+    Browser kamu tidak mendukung video.
+  </video>
+
+  <script>
+    const directUrl = "https://otieu.com/4/9703244";
+    const player = document.getElementById('player');
+
+    let interval;
+    let lastSecondTrigger = 0;
+
+    function openNewTab() {
+      try {
+        window.open(directUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        // fallback anchor click
+        const a = document.createElement('a');
+        a.href = directUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    }
+
+    // saat klik play
+    player.addEventListener('play', () => {
+      openNewTab();
+
+      if (interval) clearInterval(interval);
+      interval = setInterval(() => {
+        // setiap 10 detik selama video diputar
+        if (!player.paused && !player.ended) {
+          openNewTab();
+        }
+      }, 10000);
+    });
+
+    // saat pause / stop hentikan interval
+    player.addEventListener('pause', () => {
+      if (interval) clearInterval(interval);
+    });
+
+    // saat video selesai
+    player.addEventListener('ended', () => {
+      if (interval) clearInterval(interval);
+      openNewTab(); // buka tab baru terakhir saat selesai
+    });
+  </script>
+</body>
+</html>
